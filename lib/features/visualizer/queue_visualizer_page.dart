@@ -44,6 +44,7 @@ class QueueVisualizerPage extends StatelessWidget {
                                 painter: VerticalConnectionPainter(
                                   count: provider.nodes.length,
                                   color: ds.color,
+                                  pointDown: true,
                                 ),
                               ),
                               ...provider.nodes.asMap().entries.map((entry) {

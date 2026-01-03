@@ -39,56 +39,50 @@ class NodeWidget extends StatelessWidget {
           child: Opacity(opacity: value, child: child),
         );
       },
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          // Labels on the left side
-          SizedBox(
-            width: 60,
-            child: Text(
+      child: SizedBox(
+        width: 120,
+        height: 120,
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Text(
               label,
-              textAlign: TextAlign.right,
               style: TextStyle(
                 color: color,
                 fontWeight: FontWeight.bold,
                 fontSize: 12,
               ),
             ),
-          ),
-          const SizedBox(width: 12),
-          // The Memory Block
-          Column(
-            children: [
-              Container(
-                width: 100,
-                height: 80,
-                decoration: BoxDecoration(
-                  color: color.withOpacity(0.1),
-                  borderRadius: BorderRadius.circular(12),
-                  border: Border.all(color: color, width: 2),
-                ),
-                child: Center(
-                  child: Text(
-                    '$val',
-                    style: const TextStyle(
-                      fontSize: 24,
-                      fontWeight: FontWeight.bold,
-                    ),
+            const SizedBox(height: 4),
+            Container(
+              width: 100,
+              height: 80,
+              decoration: BoxDecoration(
+                color: color.withOpacity(0.1),
+                borderRadius: BorderRadius.circular(12),
+                border: Border.all(color: color.withOpacity(0.5), width: 2),
+              ),
+              child: Center(
+                child: Text(
+                  '$val',
+                  style: const TextStyle(
+                    fontSize: 24,
+                    fontWeight: FontWeight.bold,
                   ),
                 ),
               ),
-              const SizedBox(height: 4),
-              Text(
-                "0x${(0x7FFEE0 + index * 4).toRadixString(16).toUpperCase()}",
-                style: const TextStyle(
-                  fontSize: 10,
-                  color: Colors.grey,
-                  fontFamily: 'monospace',
-                ),
+            ),
+            const SizedBox(height: 4),
+            Text(
+              "0x${(0x7FFEE0 + index * 4).toRadixString(16).toUpperCase()}",
+              style: const TextStyle(
+                fontSize: 10,
+                color: Colors.grey,
+                fontFamily: 'monospace',
               ),
-            ],
-          ),
-        ],
+            ),
+          ],
+        ),
       ),
     );
   }

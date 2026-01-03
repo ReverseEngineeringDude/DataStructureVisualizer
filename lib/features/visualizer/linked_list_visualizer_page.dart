@@ -1,4 +1,4 @@
-import 'package:dsv/features/visualizer/painters/vertical_connection_painter.dart';
+import 'package:dsv/features/visualizer/painters/horizontal_connection_painter.dart';
 import 'package:dsv/features/visualizer/widgets/input_bar.dart';
 import 'package:dsv/features/visualizer/widgets/node_widget.dart';
 import 'package:dsv/models/ds_type.dart';
@@ -28,20 +28,21 @@ class LinkedListVisualizerPage extends StatelessWidget {
                     width: double.infinity,
                     color: Theme.of(context).scaffoldBackgroundColor,
                     child: SingleChildScrollView(
-                      padding: const EdgeInsets.symmetric(vertical: 40),
+                      scrollDirection: Axis.horizontal,
+                      padding: const EdgeInsets.symmetric(horizontal: 40),
                       child: Center(
                         child: SizedBox(
-                          width: 300,
-                          height: (provider.nodes.length * 140.0).clamp(
+                          height: 300,
+                          width: (provider.nodes.length * 140.0).clamp(
                             400,
                             10000,
                           ),
                           child: Stack(
-                            alignment: Alignment.topCenter,
                             children: [
                               CustomPaint(
-                                size: Size(300, provider.nodes.length * 140.0),
-                                painter: VerticalConnectionPainter(
+                                size:
+                                    Size(provider.nodes.length * 140.0, 300),
+                                painter: HorizontalConnectionPainter(
                                   count: provider.nodes.length,
                                   color: ds.color,
                                 ),
@@ -54,8 +55,8 @@ class LinkedListVisualizerPage extends StatelessWidget {
                                   key: ValueKey(node.id),
                                   duration: const Duration(milliseconds: 500),
                                   curve: Curves.easeInOutCubic,
-                                  top: idx * 140.0,
-                                  left: 100,
+                                  left: idx * 140.0,
+                                  top: 90,
                                   child: NodeWidget(
                                     val: node.val,
                                     color: ds.color,

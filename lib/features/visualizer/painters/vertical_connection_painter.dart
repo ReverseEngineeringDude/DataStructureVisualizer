@@ -1,11 +1,15 @@
-// ignore_for_file: deprecated_member_use
-
 import 'package:flutter/material.dart';
 
 class VerticalConnectionPainter extends CustomPainter {
   final int count;
   final Color color;
-  VerticalConnectionPainter({required this.count, required this.color});
+  final bool pointDown;
+
+  VerticalConnectionPainter({
+    required this.count,
+    required this.color,
+    this.pointDown = true,
+  });
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -15,28 +19,33 @@ class VerticalConnectionPainter extends CustomPainter {
       ..strokeWidth = 2
       ..style = PaintingStyle.stroke;
 
-    // Calculate center X based on:
-    // left: 100 + label section: 60 + spacing: 12 + half of node: 50 = 222
-    const double x = 222.0;
+    const double x = 160.0;
 
-    // We draw arrows pointing from one node to the next based on logical sequence
     for (int i = 0; i < count - 1; i++) {
-      double startY = i * 140.0 + 80 + 20; // Bottom of node box i
-      double endY = (i + 1) * 140.0 + 20; // Top of node box i+1
+      final startY = pointDown ? i * 140.0 + 110 : i * 140.0 + 30;
+      final endY = pointDown ? (i + 1) * 140.0 + 10 : (i + 1) * 140.0 + 110;
 
       canvas.drawLine(Offset(x, startY), Offset(x, endY), paint);
 
-      // Arrow head pointing down
-      Path path = Path();
-      path.moveTo(x, endY);
-      path.lineTo(x - 5, endY - 8);
-      path.moveTo(x, endY);
-      path.lineTo(x + 5, endY - 8);
+      final path = Path();
+      if (pointDown) {
+        path.moveTo(x, endY);
+        path.lineTo(x - 5, endY - 8);
+        path.moveTo(x, endY);
+        path.lineTo(x + 5, endY - 8);
+      } else {
+        path.moveTo(x, startY);
+        path.lineTo(x - 5, startY + 8);
+        path.moveTo(x, startY);
+        path.lineTo(x + 5, startY + 8);
+      }
       canvas.drawPath(path, paint);
     }
   }
 
   @override
   bool shouldRepaint(VerticalConnectionPainter oldDelegate) =>
-      oldDelegate.count != count;
+      oldDelegate.count != count ||
+      oldDelegate.pointDown != pointDown ||
+      oldDelegate.color != color;
 }

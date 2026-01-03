@@ -28,16 +28,20 @@ class InputBar extends StatelessWidget {
     final controller = Provider.of<TextEditingController>(context);
 
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 15),
+      padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
         color: Theme.of(context).cardColor,
         boxShadow: [
           BoxShadow(
-            color: Colors.black12,
+            color: Colors.black.withOpacity(0.05),
             blurRadius: 10,
             offset: const Offset(0, -2),
           ),
         ],
+        borderRadius: const BorderRadius.only(
+          topLeft: Radius.circular(20),
+          topRight: Radius.circular(20),
+        ),
       ),
       child: SafeArea(
         top: false,
@@ -48,45 +52,49 @@ class InputBar extends StatelessWidget {
                 controller: controller,
                 keyboardType: TextInputType.number,
                 decoration: InputDecoration(
-                  hintText: "Enter value...",
+                  hintText: "Enter a value to add",
                   filled: true,
+                  fillColor: Theme.of(context).scaffoldBackgroundColor,
                   border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(12),
+                    borderRadius: BorderRadius.circular(16),
                     borderSide: BorderSide.none,
+                  ),
+                  contentPadding: const EdgeInsets.symmetric(
+                    horizontal: 20,
+                    vertical: 16,
                   ),
                 ),
                 onSubmitted: (_) => onAdd(),
               ),
             ),
             const SizedBox(width: 12),
-            ElevatedButton.icon(
+            IconButton(
               onPressed: onAdd,
-              style: ElevatedButton.styleFrom(
+              style: IconButton.styleFrom(
                 backgroundColor: color,
                 foregroundColor: Colors.white,
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 20,
-                  vertical: 15,
-                ),
+                padding: const EdgeInsets.all(16),
                 shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(12),
+                  borderRadius: BorderRadius.circular(16),
                 ),
               ),
               icon: const Icon(Icons.add),
-              label: Text(addText),
+              tooltip: addText,
             ),
             const SizedBox(width: 8),
-            TextButton.icon(
+            IconButton(
               onPressed: onRemove,
-              style: TextButton.styleFrom(
-                foregroundColor: Colors.red,
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 20,
-                  vertical: 15,
+              style: IconButton.styleFrom(
+                backgroundColor:
+                    Theme.of(context).colorScheme.error.withOpacity(0.1),
+                foregroundColor: Theme.of(context).colorScheme.error,
+                padding: const EdgeInsets.all(16),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(16),
                 ),
               ),
-              icon: const Icon(Icons.remove_circle_outline),
-              label: Text(removeText),
+              icon: const Icon(Icons.remove),
+              tooltip: removeText,
             ),
           ],
         ),
