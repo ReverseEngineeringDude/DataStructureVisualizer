@@ -33,7 +33,7 @@ class InputBar extends StatelessWidget {
         color: Theme.of(context).cardColor,
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.05),
+            color: Colors.black.withValues(alpha: 0.05),
             blurRadius: 10,
             offset: const Offset(0, -2),
           ),
@@ -85,8 +85,9 @@ class InputBar extends StatelessWidget {
             IconButton(
               onPressed: onRemove,
               style: IconButton.styleFrom(
-                backgroundColor:
-                    Theme.of(context).colorScheme.error.withOpacity(0.1),
+                backgroundColor: Theme.of(
+                  context,
+                ).colorScheme.error.withValues(alpha: 0.1),
                 foregroundColor: Theme.of(context).colorScheme.error,
                 padding: const EdgeInsets.all(16),
                 shape: RoundedRectangleBorder(

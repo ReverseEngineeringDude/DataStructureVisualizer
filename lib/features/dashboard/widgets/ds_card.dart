@@ -1,3 +1,5 @@
+// ignore_for_file: deprecated_member_use
+
 import 'package:dsv/features/visualizer/bst_visualizer_page.dart';
 import 'package:dsv/features/visualizer/graph_visualizer_page.dart';
 import 'package:dsv/features/visualizer/hash_table_visualizer_page.dart';
